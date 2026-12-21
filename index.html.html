@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScholarEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f3f4f8;
+            color: #222;
+        }
+
+        header {
+            background: #4b3f91;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background: #302568;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            text-align: center;
+            padding: 25px;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            text-align: left;
+        }
+
+        .card h3 {
+            color: #4b3f91;
+        }
+
+        button, .card a {
+            background: #4b3f91;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .card a:hover {
+            background: #302568;
+        }
+
+        footer {
+            background: #302568;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ScholarEase</h1>
+    <p>Discover Scholarships. Unlock Opportunities.</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#scholarships">Scholarships</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="container" id="home">
+    <h2>Find Your Scholarship</h2>
+    <p>Explore educational opportunities and financial support.</p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search scholarships..."
+        onkeyup="displayScholarships()"
+    >
+
+    <select id="category" onchange="displayScholarships()">
+        <option value="All">All Categories</option>
+        <option value="Government">Government</option>
+        <option value="Merit">Merit</option>
+        <option value="Financial Support">Financial Support</option>
+    </select>
+</div>
+
+<div class="cards" id="scholarships"></div>
+
+<div class="container" id="about">
+    <h2>About ScholarEase</h2>
+    <p>
+        ScholarEase is a scholarship and educational resource
+        finder that helps students discover opportunities,
+        understand eligibility requirements, and access
+        scholarship information in one place.
+    </p>
+</div>
+
+<footer>
+    <p>ScholarEase | Scholarship and Educational Resource Finder</p>
+</footer>
+
+<script>
+    const scholarships = [
+        {
+            name: "National Scholarship",
+            category: "Government",
+            eligibility: "Eligible school and college students",
+            deadline: "Check official portal",
+            link: "https://scholarships.gov.in"
+        },
+        {
+            name: "Merit Scholarship",
+            category: "Merit",
+            eligibility: "Students meeting merit criteria",
+            deadline: "Check official portal",
+            link: "https://scholarships.gov.in"
+        },
+        {
+            name: "Education Support Scholarship",
+            category: "Financial Support",
+            eligibility: "Students meeting financial criteria",
+            deadline: "Check official portal",
+            link: "https://scholarships.gov.in"
+        }
+    ];
+
+    function displayScholarships() {
+        let search = document.getElementById("search")
+            .value.toLowerCase();
+
+        let category = document.getElementById("category")
+            .value;
+
+        let container = document.getElementById("scholarships");
+
+        container.innerHTML = "";
+
+        let filtered = scholarships.filter(function(item) {
+            return item.name.toLowerCase().includes(search) &&
+                (category === "All" || item.category === category);
+        });
+
+        filtered.forEach(function(item) {
+            container.innerHTML += `
+                <div class="card">
+                    <h3>${item.name}</h3>
+                    <p><b>Category:</b> ${item.category}</p>
+                    <p><b>Eligibility:</b> ${item.eligibility}</p>
+                    <p><b>Deadline:</b> ${item.deadline}</p>
+                    <a href="${item.link}" target="_blank">
+                        View Application Portal
+                    </a>
+                </div>
+            `;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = "<p>No scholarships found.</p>";
+        }
+    }
+
+    displayScholarships();
+</script>
+
+</body>
+</html>
